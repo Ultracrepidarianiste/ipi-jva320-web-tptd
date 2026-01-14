@@ -37,27 +37,54 @@
       <table class="table table-hover table-striped">
         <thead>
         <tr>
-          <th scope="col">ID
-            <a href="/salaries?page=0&size=10&sortProperty=id&sortDirection=DESC"><i class="fa fa-chevron-up"></i></a>
+          <th scope="col">
+            <a th:href="@{'/salaries'(page=0, size=${size}, sortProperty='id', sortDirection=${nextSortDirection})}">
+              ID
+            </a>
           </th>
-          <th scope="col">Nom
-            <a href="/salaries?page=0&size=10&sortProperty=nom&sortDirection=DESC"><i class="fa fa-chevron-up"></i></a>
+
+          <th scope="col">
+            <a th:href="@{'/salaries'(page=0, size=${size}, sortProperty='nom', sortDirection=${nextSortDirection})}">
+              Nom
+            </a>
           </th>
+
           <th scope="col"></th>
         </tr>
         </thead>
-        <tbody>
-        <tr>
-          <th scope="row">1</th>
-          <td>Jeanne Dupond</td>
-          <td><a href="/salaries/aide/2" class="btn btn-primary ember-view">Détail</a></td>
-        </tr>
-        <tr>
-          <th scope="row">2</th>
-          <td>Robert Martin</td>
-          <td><a href="/salaries/aide/3" class="btn btn-primary ember-view">Détail</a></td>
-        </tr>
-        </tbody>
+        <ul class="pagination">
+
+          <!-- Bouton précédent -->
+          <li class="page-item" th:classappend="${salariesPage.first} ? 'disabled'">
+            <a class="page-link"
+               th:href="@{'/salaries'(page=${currentPage - 1}, size=${size}, sortDirection=${sortDirection}, sortProperty=${sortProperty})}">
+              «
+            </a>
+          </li>
+
+          <!-- Pages -->
+          <tbody th:if="${!#lists.isEmpty(salaries)}">
+          <tr th:each="s : ${salaries}">
+            <th scope="row" th:text="${s.id}"></th>
+            <td th:text="${s.nom}"></td>
+            <td>
+              <a th:href="@{'/salaries/' + ${s.id}}" class="btn btn-primary">Détail</a>
+            </td>
+          </tr>
+          </tbody>
+
+
+          <!-- Bouton suivant -->
+          <li class="page-item" th:classappend="${salariesPage.last} ? 'disabled'">
+            <a class="page-link"
+               th:href="@{'/salaries'(page=${currentPage + 1}, size=${size}, sortDirection=${sortDirection}, sortProperty=${sortProperty})}">
+              »
+            </a>
+          </li>
+
+        </ul>
+
+
       </table>
       <div class="row">
         <div class="col-lg-6"><p>Affichage des salariés 1 à 10 sur un total de <span>11</span></p>
