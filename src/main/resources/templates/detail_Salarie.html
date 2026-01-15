@@ -29,6 +29,9 @@
     <div th:text="#{msg.salarie}"></div><!-- TODO better messages example -->
 
     <h2>Détail du salarié</h2>
+    <div th:if="${globalError}" class="alert alert-danger">
+        <p th:text="${globalError}"></p>
+    </div>
 
     <form id="saveForm"
           th:action="${salarie.id} == null ? '/salaries/save' : '/salaries/' + salarie.id"
@@ -136,7 +139,11 @@
     <div class="row mt-2">
         <div class="col-lg-6">
             <input form="saveForm" class="btn btn-primary" type="submit" value="Enregistrer">
-            <a href="/salaries/10/delete" class="btn btn-danger">Supprimer</a>
+            <a th:href="@{'/salaries/' + ${salarie.id} + '/delete'}"
+               class="btn btn-danger">
+                Supprimer
+            </a>
+
         </div>
     </div>
 

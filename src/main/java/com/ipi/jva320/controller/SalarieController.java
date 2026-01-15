@@ -106,7 +106,20 @@ public class SalarieController {
 
         return "list";
     }
+    @GetMapping("/salaries/{id}/delete")
+    public String deleteSalarie(@PathVariable Long id, Model model) {
 
+        try {
+            salarieService.deleteSalarieAideADomicile(id);
+        } catch (Exception e) {
+            // On renvoie vers la page de détail avec une erreur globale
+            model.addAttribute("globalError", e.getMessage());
+            model.addAttribute("salarie", salarieService.getSalarie(id));
+            return "detail_Salarie";
+        }
+
+        return "redirect:/salaries?page=0&size=10&sortProperty=nom&sortDirection=ASC";
+    }
 
 
 }
