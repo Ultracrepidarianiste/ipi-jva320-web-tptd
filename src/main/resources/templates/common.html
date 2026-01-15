@@ -1,12 +1,45 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head th:fragment="commonHead">
+<head>
     <meta charset="UTF-8">
-    <title>Gestion des salariés</title>
-
-    <link rel="stylesheet" href="/static/bootstrap.min.css">
-    <link rel="stylesheet" href="/static/font-awesome.css">
 </head>
+
 <body>
+
+
+<div th:fragment="navbar">
+    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+        <a class="navbar-brand" href="/">Gestion des salariés</a>
+
+        <button class="navbar-toggler" type="button" data-toggle="collapse"
+                data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+
+            <ul class="navbar-nav mr-auto">
+                <li>
+                    <a th:href="@{'/salaries'(page=0, size=10, sortProperty='nom', sortDirection='ASC')}"
+                       class="nav-link">
+                        Liste des salariés
+                    </a>
+                </li>
+            </ul>
+
+            <form class="form-inline my-2 my-lg-0" role="search" action="/salaries" method="GET">
+                <div class="form-group">
+                    <input name="nom" class="form-control" placeholder="Rechercher un nom" type="text">
+                </div>
+                <button type="submit" class="btn btn-outline-success ml-2 my-2 my-sm-0">
+                    Rechercher
+                </button>
+            </form>
+
+        </div>
+    </nav>
+</div>
+
 </body>
 </html>
